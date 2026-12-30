@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net481</TargetFramework>
     <GeneratePkgDefFile>true</GeneratePkgDefFile>
+    <UseCodebase>true</UseCodebase>
     <UseWpf>true</UseWpf>
     <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
@@ -21,19 +22,24 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.VisualStudio.SDK" ExcludeAssets="runtime" />
     <PackageReference Include="Microsoft.VSSDK.BuildTools" PrivateAssets="all" GeneratePathProperty="true" />
-    <PackageReference Include="Microsoft.VisualStudio.Threading" />
-    <PackageReference Include="System.ComponentModel.Composition" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.Design" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <ProjectReference Include="..\worker\NeoTest.Worker.csproj" ReferenceOutputAssembly="false"
+                      SkipGetTargetFrameworkProperties="true" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup>
-    <VSCTCompile Include="Commands.vsct" />
+    <VSCTCompile Include="Commands.vsct" ResourceName="Menus.ctmenu" />
+    <Content Include="registration.json" IncludeInVSIX="true" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\NeoTest.png">
       <IncludeInVSIX>true</IncludeInVSIX>
     </Content>
+    <Content Include="..\worker\bin\$(Configuration)\net11.0\NeoTest.Worker.dll;..\worker\bin\$(Configuration)\net11.0\NeoTest.Worker.deps.json;..\worker\bin\$(Configuration)\net11.0\NeoTest.Worker.runtimeconfig.json"
+             Link="Worker\%(Filename)%(Extension)" IncludeInVSIX="true" VSIXSubPath="Worker" />
   </ItemGroup>
   <Import Project="$(PkgMicrosoft_VSSDK_BuildTools)\tools\vssdk\Microsoft.VsSDK.targets"
           Condition="Exists('$(PkgMicrosoft_VSSDK_BuildTools)\tools\vssdk\Microsoft.VsSDK.targets')" />

@@ -1,0 +1,383 @@
+{
+  "categories": {
+    "neoTest": {
+      "title": "Neo-Test"
+    },
+    "neoTest.appearance": {
+      "title": "Appearance"
+    },
+    "neoTest.badge": {
+      "title": "Coverage badge"
+    },
+    "neoTest.filtering": {
+      "title": "Project filtering"
+    },
+    "neoTest.testExecution": {
+      "title": "Test execution"
+    },
+    "neoTest.reports": {
+      "title": "Report discovery"
+    },
+    "neoTest.notifications": {
+      "title": "Notifications"
+    },
+    "neoTest.qualityGates": {
+      "title": "Quality gates"
+    },
+    "neoTest.diff": {
+      "title": "Diff coverage"
+    }
+  },
+  "properties": {
+    "neoTest.appearance.coveredLineColor": {
+      "type": "string",
+      "title": "Covered line color",
+      "description": "Color used for the bar beside executed lines. Enter a color name or #RRGGBB.",
+      "default": "#2EA043",
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.CoveredLineColor"
+          }
+        }
+      }
+    },
+    "neoTest.appearance.uncoveredLineColor": {
+      "type": "string",
+      "title": "Uncovered line color",
+      "description": "Color used for reportable lines that were not executed. Enter a color name or #RRGGBB.",
+      "default": "#808080",
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.UncoveredLineColor"
+          }
+        }
+      }
+    },
+    "neoTest.appearance.failedTestLineColor": {
+      "type": "string",
+      "title": "Failed test line color",
+      "description": "Color used for source lines identified in a failed test stack trace. Enter a color name or #RRGGBB.",
+      "default": "#DC3545",
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.FailedTestLineColor"
+          }
+        }
+      }
+    },
+    "neoTest.badge.goodCoverageThreshold": {
+      "type": "integer",
+      "title": "Good coverage threshold",
+      "description": "Line coverage percentage at or above which the editor badge shows a green check. Valid range: 1–100.",
+      "default": 80,
+      "minimum": 1,
+      "maximum": 100,
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.GoodCoverageThreshold"
+          }
+        }
+      }
+    },
+    "neoTest.badge.warningCoverageThreshold": {
+      "type": "integer",
+      "title": "Warning coverage threshold",
+      "description": "Line coverage percentage at or above which the editor badge shows an amber warning. Lower values show a red exclamation. Valid range: 0–99.",
+      "default": 50,
+      "minimum": 0,
+      "maximum": 99,
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.WarningCoverageThreshold"
+          }
+        }
+      }
+    },
+    "neoTest.filtering.alwaysIncludeProjects": {
+      "type": "string",
+      "title": "Always include projects",
+      "description": "Semicolon-separated project names or wildcard patterns to keep when excluding test projects. These override automatic detection.",
+      "default": "",
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.AlwaysIncludeProjects"
+          }
+        }
+      }
+    },
+    "neoTest.filtering.alwaysExcludeProjects": {
+      "type": "string",
+      "title": "Always exclude projects",
+      "description": "Semicolon-separated project names or wildcard patterns to exclude when excluding test projects.",
+      "default": "",
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.AlwaysExcludeProjects"
+          }
+        }
+      }
+    },
+    "neoTest.filtering.excludeGeneratedFiles": {
+      "type": "boolean",
+      "title": "Exclude generated files",
+      "description": "Exclude conventional generated source files from editor markers, details, exports, and coverage totals.",
+      "default": true,
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.ExcludeGeneratedFiles"
+          }
+        }
+      }
+    },
+    "neoTest.filtering.generatedFilePatterns": {
+      "type": "string",
+      "title": "Generated file patterns",
+      "description": "Semicolon-separated wildcard patterns used when generated-file exclusion is enabled.",
+      "default": "*.g.cs;*.g.i.cs;*.designer.cs;*.generated.cs;AssemblyInfo.cs",
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.GeneratedFilePatterns"
+          }
+        }
+      }
+    },
+    "neoTest.testExecution.testCommand": {
+      "type": "string",
+      "title": "Test command",
+      "description": "Optional command run by Tools → Run Tests with Coverage. Example: dotnet test /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura /p:CoverletOutput=TestResults/coverage",
+      "default": "",
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.TestCommand"
+          }
+        }
+      }
+    },
+    "neoTest.testExecution.currentFileTestCommand": {
+      "type": "string",
+      "title": "Current file test command",
+      "description": "Optional command for Tools → Run Tests for Current File. Use {file} for the full file path and {name} for its filename.",
+      "default": "",
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.CurrentFileTestCommand"
+          }
+        }
+      }
+    },
+    "neoTest.testExecution.testCommandTimeoutSeconds": {
+      "type": "integer",
+      "title": "Test command timeout (seconds)",
+      "description": "Maximum time Neo-Test waits for the configured test command. Valid range: 10–3600 seconds.",
+      "default": 600,
+      "minimum": 10,
+      "maximum": 3600,
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.TestCommandTimeoutSeconds"
+          }
+        }
+      }
+    },
+    "neoTest.reports.resultsDirectory": {
+      "type": "string",
+      "title": "Results directory",
+      "description": "Relative directory under the solution where Cobertura and TRX reports are written. Default: TestResults.",
+      "default": "TestResults",
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.ResultsDirectory"
+          }
+        }
+      }
+    },
+    "neoTest.reports.parallelTestResultWindowSeconds": {
+      "type": "integer",
+      "title": "Parallel test result window (seconds)",
+      "description": "Time window used to combine TRX reports from concurrently completing test hosts. Valid range: 1–120 seconds.",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 120,
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.ParallelTestResultWindowSeconds"
+          }
+        }
+      }
+    },
+    "neoTest.reports.reportPathMappings": {
+      "type": "string",
+      "title": "Report path mappings",
+      "description": "Semicolon-separated report-to-local path mappings in reportPrefix=>localPrefix form. Use for containers, WSL, remote agents, or generated paths.",
+      "default": "",
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.ReportPathMappings"
+          }
+        }
+      }
+    },
+    "neoTest.reports.retainMissingResultsSeconds": {
+      "type": "integer",
+      "title": "Retain missing results (seconds)",
+      "description": "How long to retain valid coverage after reports disappear during cleanup or replacement. Valid range: 0–300 seconds.",
+      "default": 30,
+      "minimum": 0,
+      "maximum": 300,
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.RetainMissingResultsSeconds"
+          }
+        }
+      }
+    },
+    "neoTest.notifications.notifyOnCoverageCategoryDrop": {
+      "type": "boolean",
+      "title": "Notify on coverage category drops",
+      "description": "Show a Visual Studio notification when an existing file falls from green to amber/red or from amber to red.",
+      "default": true,
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.NotifyOnCoverageCategoryDrop"
+          }
+        }
+      }
+    },
+    "neoTest.qualityGates.projectCoverageThresholds": {
+      "type": "string",
+      "title": "Project thresholds",
+      "description": "Optional semicolon-separated projectPattern=>linePercent,branchPercent thresholds. Example: Core.*=>80,70.",
+      "default": "",
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.ProjectCoverageThresholds"
+          }
+        }
+      }
+    },
+    "neoTest.diff.diffBaseReference": {
+      "type": "string",
+      "title": "Diff base reference",
+      "description": "Git revision compared with the working tree for changed-line coverage. Leave as HEAD for the current branch tip.",
+      "default": "HEAD",
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.DiffBaseReference"
+          }
+        }
+      }
+    },
+    "neoTest.qualityGates.minimumSolutionLineCoverage": {
+      "type": "integer",
+      "title": "Minimum solution line coverage",
+      "description": "Minimum solution line coverage percentage. Set to 0 to disable this gate.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100,
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.MinimumSolutionLineCoverage"
+          }
+        }
+      }
+    },
+    "neoTest.qualityGates.minimumSolutionBranchCoverage": {
+      "type": "integer",
+      "title": "Minimum solution branch coverage",
+      "description": "Minimum solution branch coverage percentage. Set to 0 to disable this gate.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100,
+      "transientScopesSupported": false,
+      "migration": {
+        "pass": {
+          "mode": "oneTimeFromLegacy",
+          "input": {
+            "store": "SettingsManager",
+            "path": "CodeCoverage.CoverageOptionsPage.MinimumSolutionBranchCoverage"
+          }
+        }
+      }
+    }
+  }
+}

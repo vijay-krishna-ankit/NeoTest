@@ -7,11 +7,11 @@ namespace CodeCoverage
 {
     internal static class CoverageFileFilters
     {
-        public static bool ShouldInclude(string path)
+        public static bool ShouldInclude(string path, WorkerRequest options)
         {
-            if (!CoverageStyle.ExcludeGeneratedFiles || string.IsNullOrWhiteSpace(path)) return true;
+            if (!options.ExcludeGeneratedFiles || string.IsNullOrWhiteSpace(path)) return true;
             var fileName = Path.GetFileName(path);
-            return !CoverageStyle.GeneratedFilePatterns.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
+            return !options.GeneratedFilePatterns.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
                 .Select(pattern => pattern.Trim())
                 .Any(pattern => Regex.IsMatch(fileName, "^" + Regex.Escape(pattern).Replace("\\*", ".*") + "$", RegexOptions.IgnoreCase));
         }

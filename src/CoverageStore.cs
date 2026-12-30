@@ -11,7 +11,13 @@ namespace CodeCoverage
         private static readonly Dictionary<string, CoverageLineSet> Results = new Dictionary<string, CoverageLineSet>(StringComparer.OrdinalIgnoreCase);
         private static DateTime resultsGeneratedUtc;
         private static string status = "Waiting for coverage reports under TestResults.";
+        private static string testRunStatus = string.Empty;
+        private static string testRunOutput = string.Empty;
+        private static bool isTestRunning;
+        private static int? completedTests;
+        private static int? totalTests;
         public static event EventHandler Changed;
+        public static event EventHandler TestRunChanged;
         public static event EventHandler<CoverageCategoryChangedEventArgs> CoverageCategoryDropped;
         public static event EventHandler RefreshRequested;
 
@@ -20,14 +26,43 @@ namespace CodeCoverage
             get { lock (Gate) return status; }
         }
 
-        public static bool HasResults
-        {
-            get { lock (Gate) return Results.Count > 0; }
-        }
-
         public static DateTime ResultsGeneratedUtc
         {
             get { lock (Gate) return resultsGeneratedUtc; }
+        }
+
+        public static string TestRunStatus { get { lock (Gate) return testRunStatus; } }
+        public static bool IsTestRunning { get { lock (Gate) return isTestRunning; } }
+        public static string TestRunOutput { get { lock (Gate) return testRunOutput; } }
+        public static int? CompletedTests { get { lock (Gate) return completedTests; } }
+        public static int? TotalTests { get { lock (Gate) return totalTests; } }
+
+        public static void SetTestRunStatus(string value, bool running)
+        {
+            lock (Gate)
+            {
+                if ((running && !isTestRunning) || string.IsNullOrEmpty(value))
+                {
+                    testRunOutput = string.Empty;
+                    completedTests = totalTests = null;
+                }
+                testRunStatus = value ?? string.Empty;
+                isTestRunning = running;
+            }
+            TestRunChanged?.Invoke(null, EventArgs.Empty);
+        }
+
+        public static void SetTestRunOutput(string value)
+        {
+            lock (Gate) testRunOutput = value ?? string.Empty;
+            TestRunChanged?.Invoke(null, EventArgs.Empty);
+        }
+
+        public static void SetTestRunProgress(int completed, int total)
+        {
+            if (total <= 0 || completed < 0 || completed > total) return;
+            lock (Gate) { completedTests = completed; totalTests = total; }
+            TestRunChanged?.Invoke(null, EventArgs.Empty);
         }
 
         public static void RequestRefresh() => RefreshRequested?.Invoke(null, EventArgs.Empty);
@@ -87,7 +122,7 @@ namespace CodeCoverage
             }
         }
 
-        public static void Replace(IDictionary<string, CoverageLineSet> results, DateTime generatedUtc)
+        public static void Replace(IDictionary<string, CoverageLineSet> results, DateTime generatedUtc, string updatedStatus)
         {
             var dropped = new List<string>();
             lock (Gate)
@@ -100,6 +135,7 @@ namespace CodeCoverage
                 }
                 Results.Clear();
                 resultsGeneratedUtc = generatedUtc;
+                status = updatedStatus;
                 foreach (var result in results)
                     Results[CoveragePathMapper.Normalize(result.Key)] = result.Value;
             }
@@ -149,6 +185,16 @@ namespace CodeCoverage
             }
         }
 
+        public static IReadOnlyList<KeyValuePair<string, MethodCoverage>> GetMethods(string path)
+        {
+            lock (Gate)
+            {
+                return Results.TryGetValue(CoveragePathMapper.Normalize(path), out var lines) && lines.Methods != null
+                    ? lines.Methods.OrderBy(method => method.Value.Name, StringComparer.OrdinalIgnoreCase).ToList()
+                    : new List<KeyValuePair<string, MethodCoverage>>();
+            }
+        }
+
         public static bool IsChangedLine(string path, int oneBasedLine)
             => !string.IsNullOrWhiteSpace(path) && DiffCoverage.IsChangedLine(path, oneBasedLine);
 
@@ -161,29 +207,7 @@ namespace CodeCoverage
         }
     }
 
-    internal sealed class CoverageLineSet
-    {
-        public HashSet<int> Covered { get; } = new HashSet<int>();
-        public HashSet<int> Reportable { get; } = new HashSet<int>();
-        public HashSet<int> Failed { get; } = new HashSet<int>();
-        public Dictionary<int, FailedTestLocation> FailureNavigation { get; } = new Dictionary<int, FailedTestLocation>();
-        public Dictionary<int, BranchCoverage> Branches { get; } = new Dictionary<int, BranchCoverage>();
-        public Dictionary<int, int> LineHits { get; } = new Dictionary<int, int>();
-    }
-
     internal enum CoverageLineState { None, Covered, Uncovered, Failed }
-
-    internal sealed class BranchCoverage
-    {
-        public BranchCoverage(int covered, int total)
-        {
-            Covered = covered;
-            Total = total;
-        }
-
-        public int Covered { get; }
-        public int Total { get; }
-    }
 
     internal sealed class LineCoverageDetails
     {
@@ -203,46 +227,5 @@ namespace CodeCoverage
     {
         public CoverageCategoryChangedEventArgs(IReadOnlyList<string> paths) => Paths = paths;
         public IReadOnlyList<string> Paths { get; }
-    }
-
-    internal sealed class FileCoverageSummary
-    {
-        public FileCoverageSummary(string path, int coveredLines, int totalLines, int coveredBranches, int totalBranches,
-            int failureCount, bool isStale)
-        {
-            Path = path;
-            CoveredLines = coveredLines;
-            TotalLines = totalLines;
-            CoveredBranches = coveredBranches;
-            TotalBranches = totalBranches;
-            FailureCount = failureCount;
-            IsStale = isStale;
-        }
-
-        public string Path { get; }
-        public int CoveredLines { get; }
-        public int TotalLines { get; }
-        public int CoveredBranches { get; }
-        public int TotalBranches { get; }
-        public int FailureCount { get; }
-        public bool IsStale { get; }
-    }
-
-    internal sealed class FailedTestLocation
-    {
-        public FailedTestLocation(string testName, string failurePath, int failureLine, string testPath, int testLine)
-        {
-            TestName = testName;
-            FailurePath = failurePath;
-            FailureLine = failureLine;
-            TestPath = testPath;
-            TestLine = testLine;
-        }
-
-        public string TestName { get; }
-        public string FailurePath { get; }
-        public int FailureLine { get; }
-        public string TestPath { get; }
-        public int TestLine { get; }
     }
 }

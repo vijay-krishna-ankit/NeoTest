@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using Microsoft.VisualStudio.PlatformUI;
+using Microsoft.VisualStudio.Shell;
 
 namespace CodeCoverage
 {
@@ -14,12 +15,8 @@ namespace CodeCoverage
             panel.SetResourceReference(Panel.BackgroundProperty, EnvironmentColors.ToolWindowBackgroundBrushKey);
         }
 
-        public static void ApplyToolWindowControl(Control control)
-        {
-            control.SetResourceReference(Control.BackgroundProperty, EnvironmentColors.ToolWindowBackgroundBrushKey);
-            control.SetResourceReference(Control.ForegroundProperty, EnvironmentColors.ToolWindowTextBrushKey);
-            control.SetResourceReference(Control.BorderBrushProperty, EnvironmentColors.ToolWindowBorderBrushKey);
-        }
+        public static void ApplyCoverageControlStyle(Control control, object styleKey) =>
+            control.SetResourceReference(FrameworkElement.StyleProperty, styleKey);
 
         public static void ApplyToolWindowText(TextBlock text)
             => text.SetResourceReference(TextElement.ForegroundProperty, EnvironmentColors.ToolWindowTextBrushKey);

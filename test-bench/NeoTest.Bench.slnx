@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Bench.Core/Bench.Core.csproj" />
+  <Project Path="Bench.Shipping/Bench.Shipping.csproj" />
+  <Project Path="Bench.Tests/Bench.Tests.csproj" />
+</Solution>

@@ -2,29 +2,45 @@
 <CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable">
   <Extern href="stdidcmd.h" />
   <Extern href="vsshlids.h" />
+  <Include href="KnownImageIds.vsct" />
   <Commands package="guidCodeCoveragePackage">
+    <Menus>
+      <Menu guid="guidCodeCoverageCmdSet" id="NeoTestMenu" priority="0x0600" type="Menu">
+        <Parent guid="guidSHLMainMenu" id="NeoTestExtensionsGroup" />
+        <Strings><ButtonText>Neo-Test</ButtonText><CommandName>Neo-Test</CommandName></Strings>
+      </Menu>
+    </Menus>
     <Groups>
-      <Group guid="guidCodeCoverageCmdSet" id="CoverageGroup" priority="0x0600"><Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" /></Group>
+      <Group guid="guidCodeCoverageCmdSet" id="CoverageGroup" priority="0x0600"><Parent guid="guidCodeCoverageCmdSet" id="NeoTestMenu" /></Group>
     </Groups>
     <Buttons>
-      <Button guid="guidCodeCoverageCmdSet" id="ClearCoverage" priority="0x0100" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Strings><ButtonText>Clear Neo-Test Coverage</ButtonText></Strings></Button>
-      <Button guid="guidCodeCoverageCmdSet" id="OpenCoverageDetails" priority="0x0101" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Strings><ButtonText>Open Neo-Test Coverage Details</ButtonText></Strings></Button>
-      <Button guid="guidCodeCoverageCmdSet" id="RunTestsWithCoverage" priority="0x0102" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Strings><ButtonText>Run Tests with Coverage</ButtonText></Strings></Button>
-      <Button guid="guidCodeCoverageCmdSet" id="NextUncoveredLine" priority="0x0103" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Strings><ButtonText>Next Uncovered Line</ButtonText></Strings></Button>
-      <Button guid="guidCodeCoverageCmdSet" id="NextFailedLine" priority="0x0104" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Strings><ButtonText>Next Failed-Test Line</ButtonText></Strings></Button>
-      <Button guid="guidCodeCoverageCmdSet" id="ExportCoverage" priority="0x0105" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Strings><ButtonText>Export Coverage Report…</ButtonText></Strings></Button>
-      <Button guid="guidCodeCoverageCmdSet" id="CancelTestsWithCoverage" priority="0x0106" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Strings><ButtonText>Cancel Tests with Coverage</ButtonText></Strings></Button>
-      <Button guid="guidCodeCoverageCmdSet" id="RunTestsForCurrentFile" priority="0x0107" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Strings><ButtonText>Run Tests for Current File</ButtonText></Strings></Button>
-      <Button guid="guidCodeCoverageCmdSet" id="RefreshCoverage" priority="0x0108" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Strings><ButtonText>Refresh Neo-Test Coverage</ButtonText></Strings></Button>
-      <Button guid="guidCodeCoverageCmdSet" id="OpenSettings" priority="0x0109" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Strings><ButtonText>Open Neo-Test Settings</ButtonText></Strings></Button>
+      <Button guid="guidCodeCoverageCmdSet" id="ClearCoverage" priority="0x0100" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Icon guid="ImageCatalogGuid" id="ClearWindowContent" /><CommandFlag>IconIsMoniker</CommandFlag><Strings><ButtonText>Clear Neo-Test Coverage</ButtonText><CommandName>NeoTest.ClearCoverage</CommandName></Strings></Button>
+      <Button guid="guidCodeCoverageCmdSet" id="OpenCoverageDetails" priority="0x0101" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Icon guid="ImageCatalogGuid" id="CodeCoverage" /><CommandFlag>IconIsMoniker</CommandFlag><Strings><ButtonText>Open Neo-Test Coverage Details</ButtonText><CommandName>NeoTest.OpenCoverageDetails</CommandName></Strings></Button>
+      <Button guid="guidCodeCoverageCmdSet" id="RunTestsWithCoverage" priority="0x0102" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Icon guid="ImageCatalogGuid" id="RunTest" /><CommandFlag>IconIsMoniker</CommandFlag><Strings><ButtonText>Run Tests with Coverage</ButtonText><CommandName>NeoTest.RunTestsWithCoverage</CommandName></Strings></Button>
+      <Button guid="guidCodeCoverageCmdSet" id="NextUncoveredLine" priority="0x0103" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Icon guid="ImageCatalogGuid" id="GoToNextUncovered" /><CommandFlag>IconIsMoniker</CommandFlag><Strings><ButtonText>Next Uncovered Line</ButtonText><CommandName>NeoTest.NextUncoveredLine</CommandName></Strings></Button>
+      <Button guid="guidCodeCoverageCmdSet" id="NextFailedLine" priority="0x0104" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Icon guid="ImageCatalogGuid" id="NextError" /><CommandFlag>IconIsMoniker</CommandFlag><Strings><ButtonText>Next Failed-Test Line</ButtonText><CommandName>NeoTest.NextFailedLine</CommandName></Strings></Button>
+      <Button guid="guidCodeCoverageCmdSet" id="ExportCoverage" priority="0x0105" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Icon guid="ImageCatalogGuid" id="Export" /><CommandFlag>IconIsMoniker</CommandFlag><Strings><ButtonText>Export Coverage Report…</ButtonText><CommandName>NeoTest.ExportCoverage</CommandName></Strings></Button>
+      <Button guid="guidCodeCoverageCmdSet" id="CancelTestsWithCoverage" priority="0x0106" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Icon guid="ImageCatalogGuid" id="CancelTest" /><CommandFlag>IconIsMoniker</CommandFlag><Strings><ButtonText>Cancel Tests with Coverage</ButtonText><CommandName>NeoTest.CancelTestsWithCoverage</CommandName></Strings></Button>
+      <Button guid="guidCodeCoverageCmdSet" id="RunTestsForCurrentFile" priority="0x0107" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Icon guid="ImageCatalogGuid" id="Test" /><CommandFlag>IconIsMoniker</CommandFlag><Strings><ButtonText>Run Tests for Current File</ButtonText><CommandName>NeoTest.RunTestsForCurrentFile</CommandName></Strings></Button>
+      <Button guid="guidCodeCoverageCmdSet" id="RefreshCoverage" priority="0x0108" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Icon guid="ImageCatalogGuid" id="Refresh" /><CommandFlag>IconIsMoniker</CommandFlag><Strings><ButtonText>Refresh Neo-Test Coverage</ButtonText><CommandName>NeoTest.RefreshCoverage</CommandName></Strings></Button>
+      <Button guid="guidCodeCoverageCmdSet" id="OpenSettings" priority="0x0109" type="Button"><Parent guid="guidCodeCoverageCmdSet" id="CoverageGroup" /><Icon guid="ImageCatalogGuid" id="Settings" /><CommandFlag>IconIsMoniker</CommandFlag><Strings><ButtonText>Open Neo-Test Settings</ButtonText><CommandName>NeoTest.OpenSettings</CommandName></Strings></Button>
     </Buttons>
   </Commands>
   <KeyBindings>
-    <KeyBinding guid="guidCodeCoverageCmdSet" id="NextUncoveredLine" editor="guidVSStd97" key1="CTRL+ALT+U" />
-    <KeyBinding guid="guidCodeCoverageCmdSet" id="NextFailedLine" editor="guidVSStd97" key1="CTRL+ALT+F" />
+    <KeyBinding guid="guidCodeCoverageCmdSet" id="ClearCoverage" editor="guidVSStd97" key1="K" mod1="Control Alt" key2="C" />
+    <KeyBinding guid="guidCodeCoverageCmdSet" id="OpenCoverageDetails" editor="guidVSStd97" key1="K" mod1="Control Alt" key2="D" />
+    <KeyBinding guid="guidCodeCoverageCmdSet" id="RunTestsWithCoverage" editor="guidVSStd97" key1="K" mod1="Control Alt" key2="R" />
+    <KeyBinding guid="guidCodeCoverageCmdSet" id="NextUncoveredLine" editor="guidVSStd97" key1="K" mod1="Control Alt" key2="U" />
+    <KeyBinding guid="guidCodeCoverageCmdSet" id="NextFailedLine" editor="guidVSStd97" key1="K" mod1="Control Alt" key2="F" />
+    <KeyBinding guid="guidCodeCoverageCmdSet" id="ExportCoverage" editor="guidVSStd97" key1="K" mod1="Control Alt" key2="E" />
+    <KeyBinding guid="guidCodeCoverageCmdSet" id="CancelTestsWithCoverage" editor="guidVSStd97" key1="K" mod1="Control Alt" key2="X" />
+    <KeyBinding guid="guidCodeCoverageCmdSet" id="RunTestsForCurrentFile" editor="guidVSStd97" key1="K" mod1="Control Alt" key2="T" />
+    <KeyBinding guid="guidCodeCoverageCmdSet" id="RefreshCoverage" editor="guidVSStd97" key1="K" mod1="Control Alt" key2="A" />
+    <KeyBinding guid="guidCodeCoverageCmdSet" id="OpenSettings" editor="guidVSStd97" key1="K" mod1="Control Alt" key2="S" />
   </KeyBindings>
   <Symbols>
+    <GuidSymbol name="guidSHLMainMenu" value="{D309F791-903F-11D0-9EFC-00A0C911004F}"><IDSymbol name="NeoTestExtensionsGroup" value="0x6000" /></GuidSymbol>
     <GuidSymbol name="guidCodeCoveragePackage" value="{8365EAB7-D97D-4710-B2B0-4E6A970960A1}" />
-    <GuidSymbol name="guidCodeCoverageCmdSet" value="{3A9731DD-3D8C-4206-9D0B-5EAF0C4137D5}"><IDSymbol name="CoverageGroup" value="0x1020" /><IDSymbol name="ClearCoverage" value="0x0100" /><IDSymbol name="OpenCoverageDetails" value="0x0101" /><IDSymbol name="RunTestsWithCoverage" value="0x0102" /><IDSymbol name="NextUncoveredLine" value="0x0103" /><IDSymbol name="NextFailedLine" value="0x0104" /><IDSymbol name="ExportCoverage" value="0x0105" /><IDSymbol name="CancelTestsWithCoverage" value="0x0106" /><IDSymbol name="RunTestsForCurrentFile" value="0x0107" /><IDSymbol name="RefreshCoverage" value="0x0108" /><IDSymbol name="OpenSettings" value="0x0109" /></GuidSymbol>
+    <GuidSymbol name="guidCodeCoverageCmdSet" value="{3A9731DD-3D8C-4206-9D0B-5EAF0C4137D5}"><IDSymbol name="NeoTestMenu" value="0x1021" /><IDSymbol name="CoverageGroup" value="0x1020" /><IDSymbol name="ClearCoverage" value="0x0100" /><IDSymbol name="OpenCoverageDetails" value="0x0101" /><IDSymbol name="RunTestsWithCoverage" value="0x0102" /><IDSymbol name="NextUncoveredLine" value="0x0103" /><IDSymbol name="NextFailedLine" value="0x0104" /><IDSymbol name="ExportCoverage" value="0x0105" /><IDSymbol name="CancelTestsWithCoverage" value="0x0106" /><IDSymbol name="RunTestsForCurrentFile" value="0x0107" /><IDSymbol name="RefreshCoverage" value="0x0108" /><IDSymbol name="OpenSettings" value="0x0109" /></GuidSymbol>
   </Symbols>
 </CommandTable>

@@ -36,6 +36,27 @@ namespace CodeCoverage
                     .Select(line => line.Value);
                 var fullPath = ResolveSourcePath(filename, reportPath, sourceRoots);
                 if (!result.TryGetValue(fullPath, out var existing)) result[fullPath] = existing = new CoverageLineSet();
+                foreach (var method in sourceFile.Element("methods")?.Elements("method") ?? Enumerable.Empty<XElement>())
+                {
+                    var name = (string)method.Attribute("name");
+                    if (string.IsNullOrWhiteSpace(name)) continue;
+                    var signature = (string)method.Attribute("signature") ?? string.Empty;
+                    var className = (string)sourceFile.Attribute("name") ?? string.Empty;
+                    var key = className + "::" + name + signature;
+                    var detail = new MethodCoverage { Name = name + signature };
+                    foreach (var line in method.Descendants("line"))
+                    {
+                        var number = (int?)line.Attribute("number");
+                        if (!number.HasValue) continue;
+                        detail.Reportable.Add(number.Value);
+                        if ((int?)line.Attribute("hits") > 0) detail.Covered.Add(number.Value);
+                        var counts = BranchCounts.Match((string)line.Attribute("condition-coverage") ?? string.Empty);
+                        if (counts.Success) detail.Branches[number.Value] = new BranchCoverage(int.Parse(counts.Groups["covered"].Value), int.Parse(counts.Groups["total"].Value));
+                    }
+                    if (detail.Reportable.Count == 0) continue;
+                    if (!existing.Methods.TryGetValue(key, out var old)) existing.Methods[key] = old = new MethodCoverage { Name = detail.Name };
+                    old.Merge(detail);
+                }
                 existing.Reportable.UnionWith(reportableLines);
                 existing.Covered.UnionWith(coveredLines);
                 foreach (var line in sourceFile.Descendants("line"))
